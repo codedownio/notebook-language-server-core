@@ -53,7 +53,10 @@ whenHandled' handles uri params action = if
 isNotebook :: Uri -> Bool
 isNotebook uri = case parseURIReference (T.unpack (getUri uri)) of
   Nothing -> False
-  Just (URI {..}) -> ".ipynb" `L.isSuffixOf` fmap C.toLower uriPath
+  Just (URI {..}) -> fmap C.toLower (takeExtension uriPath) `L.elem` notebookExtensions
+
+notebookExtensions :: [String]
+notebookExtensions = [".ipynb", ".md", ".typ", ".tex"]
 
 -- | Same document, however each side escaped the path: jdtls unescapes what we send it.
 sameDocument :: Uri -> Uri -> Bool
